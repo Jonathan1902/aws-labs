@@ -35,6 +35,52 @@ Código: Adicione os scripts Python ou PySpark da pasta src/ aos serviços (Lamb
 Teste: Siga os passos de teste e verificação (screenshots na pasta docs/).
 -->
 
+### Requisitos
+
+1. Docker instalado e configurado
+2. Familiaridade com conceitos de IaC usando o Terraform
+3. Conhecimento de linha de comando (Shell)
+4. Clonar repositório para sua máquina local
+5. Criar o Container base para uso
+
+#### Criação do Container
+
+O objetivo de criar o container é ter uma ambiente padronizado e configurado para criarmos a nossa infraestrutura.
+Não é obrigatório o uso dele para a criação dos recursos, mas para fortelecer a fluência em ambientes Linux e ferramentas de linha de comando.
+
+1. Abra o Terminal e entre no diretório principal do repositório, onde temos o arquivo Dockerfile
+
+2. Execute o comando de criação do container
+
+    ```
+    docker build -t aws-labs:labs .
+    ```
+
+3. Execute o comando de criação do container
+
+    ```
+    docker run -dit --name aws-labs-sap -v ./aws-labs:/aws-labs aws-labs:labs /bin/bash
+    ```
+
+4. Validar que o container subiu e está de pé
+
+    ```
+    docker ps -f name=aws-labs-sap
+    ```
+
+4. Conecte-se no container que criou
+
+    ```
+    docker exec -it aws-labs-sap /bin/bash
+    ```
+
+5. Verifique as versões do Terraform e do AWS CLI
+
+    ```
+    terraform version
+    aws --version
+    ```
+
 ## Contato
 
 Estou aberto a feedback, sugestões de melhoria e discussões sobre novos desafios.
